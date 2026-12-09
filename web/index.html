@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VegRisk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2B27'/%3E%3Cpath d='M6 22 L16 10 L26 22' stroke='%23E07A2E' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form class="login-card" id="login-form">
+      <div class="brand brand-lg"><span class="brand-mark" aria-hidden="true"></span>VegRisk</div>
+      <p class="login-lead">Vegetation risk along your power lines, ranked so crews trim the right spans first.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required value="planner@vegrisk.local"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required value="planner123"></label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <details class="login-demo">
+        <summary>Demo accounts</summary>
+        <table>
+          <tr><td>planner@vegrisk.local</td><td>planner123</td><td>Vegetation planner</td></tr>
+          <tr><td>supervisor@vegrisk.local</td><td>supervisor123</td><td>Field supervisor</td></tr>
+          <tr><td>manager@vegrisk.local</td><td>manager123</td><td>Operations manager (view only)</td></tr>
+          <tr><td>admin@vegrisk.local</td><td>admin123</td><td>Admin</td></tr>
+        </table>
+      </details>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>VegRisk</div>
+      <nav class="tabs" aria-label="Screens">
+        <a href="#/map" data-tab="map">Risk map</a>
+        <a href="#/dashboard" data-tab="dashboard">Dashboard</a>
+        <a href="#/work-orders" data-tab="work-orders">Work orders</a>
+        <a href="#/admin" data-tab="admin" data-min-role="admin">Admin</a>
+      </nav>
+      <div class="context">
+        <select id="region-select" aria-label="Region"></select>
+        <span id="scan-context" class="scan-context"></span>
+      </div>
+      <div class="user">
+        <span id="user-name"></span>
+        <button class="btn btn-quiet" id="logout">Sign out</button>
+      </div>
+    </header>
+    <div id="demo-banner" class="demo-banner" hidden>Demo region: lines, imagery, canopy and weather are synthetic.</div>
+    <main id="view"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog"></dialog>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

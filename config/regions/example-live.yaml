@@ -1,0 +1,25 @@
+# Example of a LIVE region. Lines come from OpenStreetMap (or an uploaded file),
+# vegetation from Sentinel-2 L2A on Earth Search, height from the Meta/WRI
+# canopy-height map, and weather from Open-Meteo. Requires internet access.
+id: thrissur-live
+name: Thrissur (live data)
+mode: live
+bbox: [76.15, 10.48, 76.30, 10.60]
+country: IN
+currency: INR
+units: metric
+
+sources:
+  stac_url: https://earth-search.aws.element84.com/v1
+  stac_collection: sentinel-2-c1-l2a
+  overpass_url: https://overpass-api.de/api/interpreter
+  # Meta/WRI canopy height (CC BY 4.0). Tiles are GeoTIFFs keyed by QuadKey.
+  canopy_tiles_index: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/tiles.geojson
+  canopy_tiles_base: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm
+  canopy_resolution_m: 2    # resample from 1 m to keep pilots light
+
+weather:
+  provider: open-meteo
+  open_meteo_api_key: null  # free API is non-commercial only; set a key for commercial use
+
+# Everything else falls back to the defaults in vegrisk/config.py
